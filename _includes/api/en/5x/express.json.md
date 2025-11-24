@@ -36,3 +36,14 @@ The following table describes the properties of the optional `options` object.
 | `verify`      | This option, if supplied, is called as `verify(req, res, buf, encoding)`, where `buf` is a `Buffer` of the raw request body and `encoding` is the encoding of the request. The parsing can be aborted by throwing an error. | Function | `undefined` |
 
 </div>
+
+### Route-Specific Limits
+
+The `limit` option applies globally by default when using `app.use(express.json({ limit: '100kb' }))`. To customize limits for specific routes (e.g., allowing larger payloads for uploads while keeping defaults elsewhere), apply dedicated middleware instances:
+
+```js
+// Global default limit
+app.use(express.json({ limit: '100kb' }));
+
+// Larger limit for a specific route
+app.use('/upload', express.json({ limit: '5mb' }));
